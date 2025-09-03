@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="glass-container">
+    <h2>Login</h2>
+    <form action="">
+      <div class="input-group">
+        <input type="text" required>
+        <label>Username</label>
+      </div>
+      <div class="input-group">
+        <input type="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input type="checkbox">Remember Me</label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+
+      <div class="register-link">
+        <p>Don't have an account? <a href="register.html" class="register-btn">Register</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const registerBtn = document.getElementById('register-btn');
+      const form = document.getElementById('login-form');
+
+      registerBtn.addEventListener('click', function (e) {
+        e.preventDefault(); // mencegah reload
+
+        // Cek jika form register belum ditambahkan
+        if (!document.getElementById('register-form')) {
+          // Ganti judul
+          form.querySelector('h2').textContent = 'Register';
+
+          // Hapus input login lama
+          const loginInputs = form.querySelectorAll('.input-group');
+          loginInputs.forEach(div => div.remove());
+
+          // Tambahkan input register baru
+          const registerFormDiv = document.createElement('div');
+          registerFormDiv.id = 'register-form';
+          registerFormDiv.innerHTML = `
+        <div class="input-group">
+          <input type="text" required>
+          <label>Username</label>
+        </div>
+        <div class="input-group">
+          <input type="email" required>
+          <label>Email</label>
+        </div>
+        <div class="input-group">
+          <input type="password" required>
+          <label>Password</label>
+        </div>
+        <div class="input-group">
+          <input type="password" required>
+          <label>Confirm Password</label>
+        </div>
+        <div class="remember-forgot">
+          <label><input type="checkbox">Remember Me</label>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit" class="login-btn">Register</button>
+      `;
+          form.appendChild(registerFormDiv);
+
+          // Sembunyikan link register lama
+          form.querySelector('.register-link').style.display = 'none';
+        }
+      });
+    });
+  </script>
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+  </script>
+
+</body>
+
+</html>

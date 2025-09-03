@@ -1,0 +1,208 @@
+/* === GLOBAL CSS === */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url(/assets/download.jpeg);
+  min-height: 100vh;
+  /* PENTING: Pastikan tidak ada override background di CSS inline */
+}
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Sidebar Styles - PERBAIKAN */
+.sidebar {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+  border-radius: 16px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+  padding: 0 12px; /* Padding lebih sempit saat collapsed */
+}
+
+.sidebar.collapsed .logo h3,
+.sidebar.collapsed button p {
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebar.collapsed ul li a p {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+}
+
+.sidebar header {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 8px; /* Padding lebih konsisten */
+  gap: 12px;
+  overflow: hidden;
+}
+
+.sidebar header button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.sidebar header button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.logo h3 {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.sidebar ul li {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sidebar ul li a {
+  display: flex;
+  gap: 12px; /* Gap lebih kecil untuk alignment lebih baik */
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 0 12px; /* Padding horizontal yang konsisten */
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  justify-content: flex-start; /* Pastikan konten rata kiri */
+}
+
+.sidebar.collapsed ul li a {
+  padding: 0; /* Hapus padding saat collapsed */
+  justify-content: center; /* Pusatkan ikon saat collapsed */
+}
+
+.sidebar ul li a p {
+  flex: 1;
+  text-align: left;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar ul li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.sidebar ul li a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.sidebar ul li a i {
+  font-size: 20px;
+  width: 24px; /* Lebar tetap untuk konsistensi */
+  min-width: 24px; /* Pastikan lebar minimum */
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 308px;
+  padding: 24px;
+  transition: margin-left 0.3s ease;
+  min-height: 100vh;
+}
+
+.main-content.expanded {
+  margin-left: 128px;
+}
+
+/* ... (kode lainnya tetap sama) ... */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -260px;
+  }
+
+  .sidebar.show {
+    left: 24px;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+.action-buttons-cell {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}

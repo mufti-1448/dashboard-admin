@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Karyawan - Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <a href="dashboard.html" onclick="setActive(this)">
+          <i class="ai-grid"></i>
+          <p>Dashboard</p>
+        </a>
+      </li>
+      <li>
+        <a href="data_karyawan.html" class="active" onclick="setActive(this)">
+          <i class="ai-people-group"></i>
+          <p>Data Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="tambah_data.html" onclick="setActive(this)">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="profil.html" onclick="setActive(this)">
+          <i class="ai-person"></i>
+          <p>Profil</p>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Profil Admin</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari...">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+</body>
+
+</html>

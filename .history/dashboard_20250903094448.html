@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('/assets/background.jpeg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 260px;
+      border-radius: 16px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .sidebar.collapsed {
+      width: 80px;
+    }
+
+    .sidebar.collapsed .logo h3,
+    .sidebar.collapsed button p {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar header {
+      display: flex;
+      align-items: center;
+      height: 72px;
+      padding: 0 20px 0 0;
+      gap: 12px;
+    }
+
+    .sidebar header button {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 20px;
+    }
+
+    .sidebar header button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .logo h3 {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 18px;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+
+    .sidebar button {
+      position: relative;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      height: 50px;
+      width: 100%;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      padding: 0 12px 0 16px;
+      color: rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
+    }
+
+    .sidebar button p {
+      flex: 1 1 auto;
+      text-align: left;
+      transition: opacity 0.3s ease;
+    }
+
+    .sidebar button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .sidebar button.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .sidebar button i {
+      transition: all 0.3s ease;
+      font-size: 20px;
+      width: 20px;
+      max-width: 20px;
+      min-width: 20px;
+    }
+
+    .sidebar ul {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      gap: 4px;
+    }
+
+    /* Main Content Styles */
+    .main-content {
+      margin-left: 308px;
+      padding: 24px;
+      transition: margin-left 0.3s ease;
+      min-height: 100vh;
+    }
+
+    .main-content.expanded {
+      margin-left: 128px;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 16px 24px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-left h1 {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .search-box i {
+      color: rgba(255, 255, 255, 0.7);
+      margin-right: 8px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: rgba(255, 255, 255, 0.9);
+      width: 200px;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .notifications {
+      position: relative;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4757;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+    }
+
+    .user-profile img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Dashboard Content */
+    .dashboard-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-info h3 {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .stat-info p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card h3 {
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .chart-placeholder {
+      height: 200px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .activity-list {
+      list-style: none;
+    }
+
+    .activity-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .activity-list li:last-child {
+      border-bottom: none;
+    }
+
+    .activity-time {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      min-width: 50px;
+    }
+
+    .activity-text {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+
+    .table-section .card {
+      overflow-x: auto;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      background: #3742fa;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #2f3542;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .data-table th {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    .data-table td {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .status-active {
+      background: #2ed573;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .btn-edit,
+    .btn-delete {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin: 0 2px;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #3742fa;
+      color: white;
+    }
+
+    .btn-delete {
+      background: #ff4757;
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: #2f3542;
+    }
+
+    .btn-delete:hover {
+      background: #ff3838;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        left: -260px;
+      }
+
+      .sidebar.show {
+        left: 24px;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <button type="button" class="active" onclick="setActive(this)">
+          <i class="ai-dashboard"></i>
+          <p>Dashboard</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-people"></i>
+          <p>Data Karyawan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-calendar"></i>
+          <p>Absensi</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-credit-card"></i>
+          <p>Penggajian</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-bar-chart"></i>
+          <p>Laporan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-gear"></i>
+          <p>Pengaturan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-sign-out"></i>
+          <p>Logout</p>
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Dashboard Admin</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari...">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      <!-- Statistics Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-people"></i>
+          </div>
+          <div class="stat-info">
+            <h3>150</h3>
+            <p>Total Karyawan</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-calendar"></i>
+          </div>
+          <div class="stat-info">
+            <h3>142</h3>
+            <p>Hadir Hari Ini</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>8</h3>
+            <p>Terlambat</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-cross"></i>
+          </div>
+          <div class="stat-info">
+            <h3>5</h3>
+            <p>Tidak Hadir</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts and Tables Section -->
+      <div class="content-grid">
+        <div class="chart-section">
+          <div class="card">
+            <h3>Grafik Absensi Mingguan</h3>
+            <div class="chart-placeholder">
+              <p>Chart akan ditampilkan di sini</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <div class="card">
+            <h3>Aktivitas Terbaru</h3>
+            <ul class="activity-list">
+              <li>
+                <span class="activity-time">10:30</span>
+                <span class="activity-text">John Doe melakukan check-in</span>
+              </li>
+              <li>
+                <span class="activity-time">09:15</span>
+                <span class="activity-text">Jane Smith terlambat 15 menit</span>
+              </li>
+              <li>
+                <span class="activity-time">08:45</span>
+                <span class="activity-text">Mike Johnson melakukan check-in</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Employees Table -->
+      <div class="table-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Karyawan Terbaru</h3>
+            <button class="btn-primary">Lihat Semua</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Posisi</th>
+                <th>Departemen</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>John Doe</td>
+                <td>Developer</td>
+                <td>IT</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <button class="btn-edit">Edit</button>
+                  <button class="btn-delete">Hapus</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Jane Smith</td>
+                <td>Designer</td>
+                <td>Creative</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <button class="btn-edit">Edit</button>
+                  <button class="btn-delete">Hapus</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Toggle sidebar functionality
+    const toggleBtn = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      mainContent.classList.toggle('expanded');
+    });
+
+    // Set active menu item
+    function setActive(element) {
+    // Remove active class from all buttons
+    const allButtons = document.querySelectorAll('.sidebar button');
+    allButtons.forEach(btn => btn.classList.remove('active'));
+
+    // Add active class to clicked button
+    element.classList.add('active');
+    }
+
+    // Responsive sidebar for mobile
+    function handleResize() {
+    if (window.innerWidth <= 768) { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); } }
+      window.addEventListener('resize', handleResize); // Close sidebar on mobile when clicking outside
+      document.addEventListener('click', (e)=> {
+      if (window.innerWidth <= 768) { if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('show'); } } }); // Show sidebar on mobile when toggle is clicked if (window.innerWidth
+        <=768) { toggleBtn.addEventListener('click', (e)=> {
+        e.stopPropagation();
+        sidebar.classList.toggle('show');
+        });
+        }
+  </script>
+</body>
+
+</html>

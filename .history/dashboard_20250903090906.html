@@ -1,0 +1,49 @@
+<!-- index.html -->
+
+<html lang="en">
+
+<head>
+  <title>Sidebars</title>
+  <link rel="stylesheet" href="assets/styles_dashboard.css" />
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+</head>
+<style>
+  body {
+    background-image: ;
+  }
+</style>
+
+<body>
+  <aside class="sidebar">
+    <header>
+      <button type="button">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+    </header>
+    <ul>
+      <li>
+        <button type="button" onclick="onClick(this)">
+          <i class="ai-home-alt1"></i>
+          <p>Home</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="onClick(this)">
+          <i class="ai-shipping-box-v1"></i>
+          <p>Products</p>
+          <i class="ai-chevron-down-small"></i>
+        </button>
+        <div class="sub-menu">
+          <ul>
+            <li><button type="button">Digital</button></li>
+            <!-- more sub items -->
+          </ul>
+        </div>
+      </li>
+      <!-- more items -->
+    </ul>
+  </aside>
+  <script src="assets/main.js"></script>
+</body>
+
+</html>

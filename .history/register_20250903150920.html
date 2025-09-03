@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-image: url(/assets/background.jpeg);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .wrapper {
+      width: 420px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+      border-radius: 15px;
+      padding: 40px 30px;
+      color: #fff;
+    }
+
+    .wrapper h2 {
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 30px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .input-field {
+      position: relative;
+      width: 100%;
+      margin-bottom: 25px;
+    }
+
+    .input-field input {
+      width: 100%;
+      padding: 12px 40px 12px 15px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 5px;
+      outline: none;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .input-field input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .input-field input:focus {
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .input-field i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 16px;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .remember-forgot label {
+      display: flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .remember-forgot input {
+      margin-right: 8px;
+      accent-color: #fff;
+    }
+
+    .remember-forgot a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+
+    .remember-forgot a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      height: 45px;
+      background: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+      margin-bottom: 25px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .login-link {
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .login-link a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <form action="/dashboard.html" method="POST" id="register-form" novalidate>
+      <h2>Daftar</h2>
+
+      <div class="input-field">
+        <input type="text" id="username" name="username" required autocomplete="username" placeholder="Nama Pengguna">
+        <i class="fas fa-user"></i>
+      </div>
+
+      <div class="input-field">
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="Email">
+        <i class="fas fa-envelope"></i>
+      </div>
+
+      <div class="input-field">
+        <input type="password" id="password" name="password" required autocomplete="new-password"
+          placeholder="Kata Sandi">
+        <i class="fas fa-lock"></i>
+      </div>
+
+      <div class="input-field">
+        <input type="password" id="confirm-password" name="confirm_password" required autocomplete="new-password"
+          placeholder="Konfirmasi Kata Sandi">
+        <i class="fas fa-lock"></i>
+      </div>
+
+      <div class="remember-forgot">
+        <label>
+          <input type="checkbox" name="remember"> Ingat Saya
+        </label>
+        <a href="#">Lupa Kata Sandi?</a>
+      </div>
+
+      <button type="submit"  class="btn">a</button>
+
+      <div class="login-link">
+        <p>Sudah punya akun? <a href="login.html">Masuk</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Menambahkan efek interaktif pada input fields
+    document.querySelectorAll('.input-field input').forEach(input => {
+      input.addEventListener('focus', function () {
+        this.parentElement.querySelector('i').style.color = '#fff';
+      });
+
+      input.addEventListener('blur', function () {
+        this.parentElement.querySelector('i').style.color = 'rgba(255, 255, 255, 0.7)';
+      });
+    });
+
+    // Validasi form
+    document.getElementById('register-form').addEventListener('submit', function (e) {
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      if (password !== confirmPassword) {
+        e.preventDefault();
+        alert('Kata sandi dan konfirmasi kata sandi tidak cocok!');
+      }
+    });
+  </script>
+</body>
+
+</html>

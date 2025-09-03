@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* Sidebar container */
+    .sidebar {
+      width: 240px;
+      transition: width 0.3s ease;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 70px;
+    }
+
+    /* Link styles */
+    .sidebar ul li a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin: 4px 0;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+      /* Hanya hover effect, bukan layout */
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .sidebar ul li a i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Hilangkan teks saat collapsed */
+    .sidebar ul li a p {
+      white-space: nowrap;
+      /* cegah teks melipat */
+    }
+
+    .sidebar.collapsed ul li a p {
+      display: none;
+      /* langsung hilang, tidak transisi */
+    }
+
+    /* Rapikan icon saat collapsed */
+    .sidebar.collapsed ul li a {
+      justify-content: center;
+      gap: 0;
+      /* hapus jarak antar elemen */
+      padding: 12px;
+    }
+
+    /* === Header Sidebar === */
+    .sidebar header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      /* sama dengan menu */
+    }
+
+    #toggleBtn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+    }
+
+    .sidebar header i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .sidebar .logo h3 {
+      margin: 0;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+
+    /* === Saat collapsed === */
+    .sidebar.collapsed .logo h3 {
+      display: none;
+    }
+
+    /* Rapikan header saat collapsed */
+    .sidebar.collapsed header {
+      justify-content: center;
+      /* sejajar dengan icon menu */
+      gap: 0;
+      /* hapus jarak antar elemen */
+      padding: 12px;
+      /* samakan dengan menu item */
+    }
+
+    /* === DASHBOARD CSS === */
+    .dashboard-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .main-content {
+      margin-left: 285px;
+      /* geser sesuai lebar sidebar */
+      padding: 24px;
+      /* padding standar */
+      padding-left: 48px;
+      /* tambahin jarak konten dari sidebar */
+    }
+
+    .sidebar.collapsed~.main-content {
+      margin-left: 70px;
+      /* geser sesuai lebar sidebar collapsed */
+      padding: 20px;
+      padding-left: 36px;
+      /* jarak pas sidebar collapsed */
+    }
+
+
+
+    /* Grid cards tetap rapih */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 992px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-info h3 {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .stat-info p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card h3 {
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .chart-placeholder {
+      height: 200px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .activity-list {
+      list-style: none;
+    }
+
+    .activity-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .activity-list li:last-child {
+      border-bottom: none;
+    }
+
+    .activity-time {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      min-width: 50px;
+    }
+
+    .activity-text {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+
+    .table-section .card {
+      overflow-x: auto;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <a href="dashboard.html" class="active" onclick="setActive(this)">
+          <i class="ai-grid"></i>
+          <p>Dashboard</p>
+        </a>
+      </li>
+      <li>
+        <a href="data_karyawan.html" onclick="setActive(this)">
+          <i class="ai-people-group"></i>
+          <p>Data Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="tambah_data.html" onclick="setActive(this)">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="profil.html" onclick="setActive(this)">
+          <i class="ai-person"></i>
+          <p>Profil</p>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Dashboard Admin</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari...">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="assets/logo.jpg" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      <!-- Statistics Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-people-group"></i>
+          </div>
+          <div class="stat-info">
+            <h3>150</h3>
+            <p>Total Karyawan</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-calendar"></i>
+          </div>
+          <div class="stat-info">
+            <h3>142</h3>
+            <p>Hadir Hari Ini</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>8</h3>
+            <p>Terlambat</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="ai-cross"></i>
+          </div>
+          <div class="stat-info">
+            <h3>5</h3>
+            <p>Tidak Hadir</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts and Tables Section -->
+      <div class="content-grid">
+        <div class="chart-section">
+          <div class="card">
+            <h3>Grafik Absensi Mingguan</h3>
+            <div class="chart-placeholder">
+              <p>Chart akan ditampilkan di sini</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <div class="card">
+            <h3>Aktivitas Terbaru</h3>
+            <ul class="activity-list">
+              <li>
+                <span class="activity-time">10:30</span>
+                <span class="activity-text">John Doe melakukan check-in</span>
+              </li>
+              <li>
+                <span class="activity-time">09:15</span>
+                <span class="activity-text">Jane Smith terlambat 15 menit</span>
+              </li>
+              <li>
+                <span class="activity-time">08:45</span>
+                <span class="activity-text">Mike Johnson melakukan check-in</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Employees Table -->
+      <div class="table-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Karyawan Terbaru</h3>
+            <button class="btn-primary">Lihat Semua</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Posisi</th>
+                <th>Departemen</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>John Doe</td>
+                <td>Developer</td>
+                <td>IT</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <button class="btn-edit">Edit</button>
+                  <button class="btn-delete">Hapus</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Jane Smith</td>
+                <td>Designer</td>
+                <td>Creative</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <button class="btn-edit">Edit</button>
+                  <button class="btn-delete">Hapus</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Karyawan - Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="data-karyawan.css">
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <button type="button" onclick="setActive(this); navigateTo('index.html')">
+          <i class="ai-dashboard"></i>
+          <p>Dashboard</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="active" onclick="setActive(this)">
+          <i class="ai-people"></i>
+          <p>Data Karyawan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this); navigateTo('tambah_karyawan.html')">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-calendar"></i>
+          <p>Absensi</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-credit-card"></i>
+          <p>Penggajian</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-bar-chart"></i>
+          <p>Laporan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-gear"></i>
+          <p>Pengaturan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-sign-out"></i>
+          <p>Logout</p>
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Data Karyawan</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari karyawan..." id="searchInput">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="page-content">
+      <!-- Filter and Actions -->
+      <div class="content-header">
+        <div class="filter-section">
+          <select class="filter-select" id="departmentFilter">
+            <option value="">Semua Departemen</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Creative">Creative</option>
+          </select>
+
+          <select class="filter-select" id="statusFilter">
+            <option value="">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Non-Aktif">Non-Aktif</option>
+            <option value="Cuti">Cuti</option>
+          </select>
+
+          <button class="btn-filter" onclick="applyFilters()">
+            <i class="ai-filter"></i>
+            Filter
+          </button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-export" onclick="exportData()">
+            <i class="ai-download"></i>
+            Export
+          </button>
+          <button class="btn-primary" onclick="navigateTo('tambah_karyawan.html')">
+            <i class="ai-plus"></i>
+            Tambah Karyawan
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistics Overview -->
+      <div class="stats-overview">
+        <div class="stat-item">
+          <div class="stat-number">150</div>
+          <div class="stat-label">Total Karyawan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">142</div>
+          <div class="stat-label">Aktif</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Cuti</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Non-Aktif</div>
+        </div>
+      </div>
+
+      <!-- Employee Table -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3>Daftar Karyawan</h3>
+          <div class="table-controls">
+            <span class="showing-info">Menampilkan 1-10 dari 150 karyawan</span>
+            <select class="entries-select" id="entriesPerPage">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="employee-table" id="employeeTable">
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" id="selectAll" onclick="toggleSelectAll()">
+                </th>
+                <th onclick="sortTable(1)">
+                  ID <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(2)">
+                  Foto
+                </th>
+                <th onclick="sortTable(3)">
+                  Nama Lengkap <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(4)">
+                  Email <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(5)">
+                  Posisi <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(6)">
+                  Departemen <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(7)">
+                  Tanggal Masuk <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(8)">
+                  Status <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP001</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>John Doe</td>
+                <td>john.doe@company.com</td>
+                <td>Senior Developer</td>
+                <td>IT</td>
+                <td>01/15/2023</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP001')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP001')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP001')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP002</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>Jane Smith</td>
+                <td>jane.smith@company.com</td>
+                <td>UI/UX Designer</td>
+                <td>Creative</td>
+                <td>02/20/2023</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP002')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP002')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP002')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP003</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>Mike Johnson</td>
+                <td>mike.johnson@company.com</td>
+                <td>Project Manager</td>
+                <td>IT</td>
+                <td>03/10/2023</td>
+                <td><span class="status-leave">Cuti</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP003')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP003')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP003')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP004</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>Sarah Wilson</td>
+                <td>sarah.wilson@company.com</td>
+                <td>HR Specialist</td>
+                <td>HR</td>
+                <td>04/05/2023</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP004')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP004')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP004')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP005</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>David Brown</td>
+                <td>david.brown@company.com</td>
+                <td>Marketing Manager</td>
+                <td>Marketing</td>
+                <td>05/15/2023</td>
+                <td><span class="status-inactive">Non-Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP005')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP005')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP005')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+          <div class="selected-actions">
+            <button class="btn-bulk-action" id="bulkDeleteBtn" onclick="bulkDelete()" style="display: none;">
+              <i class="ai-trash"></i>
+              Hapus Terpilih
+            </button>
+          </div>
+
+          <div class="pagination">
+            <button class="pagination-btn" onclick="changePage('prev')" id="prevBtn">
+              <i class="ai-chevron-left"></i>
+            </button>
+            <span class="pagination-info" id="paginationInfo">1 of 15</span>
+            <button class="pagination-btn" onclick="changePage('next')" id="nextBtn">
+              <i class="ai-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Employee Detail Modal -->
+  <div class="modal" id="employeeModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detail Karyawan</h3>
+        <button class="modal-close" onclick="closeModal()">
+          <i class="ai-cross"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Detail karyawan akan dimuat di sini -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="data-karyawan.js"></script>
+</body>
+
+</html>

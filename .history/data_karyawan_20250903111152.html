@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Karyawan - Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* Additional styles specific to data karyawan page */
+
+    .page-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Content Header */
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-section {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 8px 16px;
+      border-radius: 8px;
+      outline: none;
+      min-width: 150px;
+      backdrop-filter: blur(5px);
+    }
+
+    .filter-select option {
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+    }
+
+    .btn-filter {
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-filter:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-export {
+      background: rgba(34, 193, 195, 0.2);
+      color: #22c1c3;
+      border: 1px solid rgba(34, 193, 195, 0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-export:hover {
+      background: rgba(34, 193, 195, 0.3);
+    }
+
+    /* Stats Overview */
+    .stats-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+    }
+
+    /* Table Container */
+    .table-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .table-header h3 {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .table-controls {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .showing-info {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+    }
+
+    .entries-select {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 6px 12px;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .entries-select option {
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+    }
+
+    /* Table Styles */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .employee-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1000px;
+    }
+
+    .employee-table th,
+    .employee-table td {
+      text-align: left;
+      padding: 16px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+    }
+
+    .employee-table th {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .employee-table th:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sort-icon {
+      margin-left: 4px;
+      opacity: 0.5;
+      font-size: 12px;
+    }
+
+    .employee-table td {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+
+    .employee-photo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Status Badges */
+    .status-active {
+      background: rgba(46, 213, 115, 0.2);
+      color: #2ed573;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(46, 213, 115, 0.3);
+    }
+
+    .status-inactive {
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 71, 87, 0.3);
+    }
+
+    .status-leave {
+      background: rgba(255, 190, 11, 0.2);
+      color: #ffbe0b;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 190, 11, 0.3);
+    }
+
+    /* Action Buttons */
+    .action-buttons-cell {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-view,
+    .btn-edit,
+    .btn-delete {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .btn-view {
+      background: rgba(74, 144, 226, 0.2);
+      color: #4a90e2;
+      border: 1px solid rgba(74, 144, 226, 0.3);
+    }
+
+    .btn-view:hover {
+      background: rgba(74, 144, 226, 0.3);
+    }
+
+    .btn-edit {
+      background: rgba(255, 190, 11, 0.2);
+      color: #ffbe0b;
+      border: 1px solid rgba(255, 190, 11, 0.3);
+    }
+
+    .btn-edit:hover {
+      background: rgba(255, 190, 11, 0.3);
+    }
+
+    .btn-delete {
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      border: 1px solid rgba(255, 71, 87, 0.3);
+    }
+
+    .btn-delete:hover {
+      background: rgba(255, 71, 87, 0.3);
+    }
+
+    /* Pagination */
+    .pagination-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .selected-actions {
+      flex: 1;
+    }
+
+    .btn-bulk-action {
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      border: 1px solid rgba(255, 71, 87, 0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-bulk-action:hover {
+      background: rgba(255, 71, 87, 0.3);
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pagination-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pagination-info {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      position: relative;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(20px);
+      margin: 5% auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .modal-header h3 {
+      color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      max-height: calc(80vh - 80px);
+    }
+
+    /* Checkbox Styles */
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #3742fa;
+      cursor: pointer;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .content-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-section,
+      .action-buttons {
+        justify-content: center;
+      }
+
+      .stats-overview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .table-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .table-controls {
+        justify-content: space-between;
+      }
+
+      .pagination-container {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .modal-content {
+        width: 95%;
+        margin: 10% auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-overview {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons-cell {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .pagination {
+        gap: 8px;
+      }
+    }
+    /* Sidebar container */
+    .sidebar {
+    width: 240px;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+    width: 70px;
+    }
+
+    /* Link styles */
+    .sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 4px 0;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease, color 0.3s ease;
+    /* Hanya hover effect, bukan layout */
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    }
+
+    .sidebar ul li a i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    }
+
+    /* Hilangkan teks saat collapsed */
+    .sidebar ul li a p {
+    white-space: nowrap;
+    /* cegah teks melipat */
+    }
+
+    .sidebar.collapsed ul li a p {
+    display: none;
+    /* langsung hilang, tidak transisi */
+    }
+
+    /* Rapikan icon saat collapsed */
+    .sidebar.collapsed ul li a {
+    justify-content: center;
+    gap: 0;
+    /* hapus jarak antar elemen */
+    padding: 12px;
+    }
+
+    /* === Header Sidebar === */
+    .sidebar header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    /* sama dengan menu */
+    }
+
+    #toggleBtn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    }
+
+    .sidebar header i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    line-height: 1;
+    }
+
+    .sidebar .logo h3 {
+    margin: 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    }
+
+    /* === Saat collapsed === */
+    .sidebar.collapsed .logo h3 {
+    display: none;
+    }
+
+    /* Rapikan header saat collapsed */
+    .sidebar.collapsed header {
+    justify-content: center;
+    /* sejajar dengan icon menu */
+    gap: 0;
+    /* hapus jarak antar elemen */
+    padding: 12px;
+    /* samakan dengan menu item */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <a href="dashboard.html" onclick="setActive(this)">
+          <i class="ai-grid"></i>
+          <p>Dashboard</p>
+        </a>
+      </li>
+      <li>
+        <a href="data_karyawan.html" class="active" onclick="setActive(this)">
+          <i class="ai-people-group"></i>
+          <p>Data Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="tambah_data.html" onclick="setActive(this)">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="profil.html"  onclick="setActive(this)">
+          <i class="ai-person"></i>
+          <p>Profil</p>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Data Karyawan</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari karyawan..." id="searchInput">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="page-content">
+      <!-- Filter and Actions -->
+      <div class="content-header">
+        <div class="filter-section">
+          <select class="filter-select" id="departmentFilter">
+            <option value="">Semua Departemen</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Creative">Creative</option>
+          </select>
+
+          <select class="filter-select" id="statusFilter">
+            <option value="">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Non-Aktif">Non-Aktif</option>
+            <option value="Cuti">Cuti</option>
+          </select>
+
+          <button class="btn-filter" onclick="applyFilters()">
+            <i class="ai-filter"></i>
+            Filter
+          </button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-export" onclick="exportData()">
+            <i class="ai-download"></i>
+            Export
+          </button>
+          <button class="btn-primary" onclick="navigateTo('tambah_karyawan.html')">
+            <i class="ai-plus"></i>
+            Tambah Karyawan
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistics Overview -->
+      <div class="stats-overview">
+        <div class="stat-item">
+          <div class="stat-number">150</div>
+          <div class="stat-label">Total Karyawan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">142</div>
+          <div class="stat-label">Aktif</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Cuti</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Non-Aktif</div>
+        </div>
+      </div>
+
+      <!-- Employee Table -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3>Daftar Karyawan</h3>
+          <div class="table-controls">
+            <span class="showing-info">Menampilkan 1-10 dari 150 karyawan</span>
+            <select class="entries-select" id="entriesPerPage">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="employee-table" id="employeeTable">
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" id="selectAll" onclick="toggleSelectAll()">
+                </th>
+                <th onclick="sortTable(1)">
+                  ID <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(2)">
+                  Foto
+                </th>
+                <th onclick="sortTable(3)">
+                  Nama Lengkap <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(4)">
+                  Email <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(5)">
+                  Posisi <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(6)">
+                  Departemen <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(7)">
+                  Tanggal Masuk <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th onclick="sortTable(8)">
+                  Status <i class="ai-arrow-up-down sort-icon"></i>
+                </th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP001</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>John Doe</td>
+                <td>john.doe@company.com</td>
+                <td>Senior Developer</td>
+                <td>IT</td>
+                <td>01/15/2023</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP001')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP001')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP001')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP002</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>Jane Smith</td>
+                <td>jane.smith@company.com</td>
+                <td>UI/UX Designer</td>
+                <td>Creative</td>
+                <td>02/20/2023</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP002')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP002')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP002')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP003</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>Mike Johnson</td>
+                <td>mike.johnson@company.com</td>
+                <td>Project Manager</td>
+                <td>IT</td>
+                <td>03/10/2023</td>
+                <td><span class="status-leave">Cuti</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP003')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP003')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP003')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP004</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>Sarah Wilson</td>
+                <td>sarah.wilson@company.com</td>
+                <td>HR Specialist</td>
+                <td>HR</td>
+                <td>04/05/2023</td>
+                <td><span class="status-active">Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP004')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP004')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP004')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="row-checkbox"></td>
+                <td>EMP005</td>
+                <td><img src="https://via.placeholder.com/40" alt="Profile" class="employee-photo"></td>
+                <td>David Brown</td>
+                <td>david.brown@company.com</td>
+                <td>Marketing Manager</td>
+                <td>Marketing</td>
+                <td>05/15/2023</td>
+                <td><span class="status-inactive">Non-Aktif</span></td>
+                <td>
+                  <div class="action-buttons-cell">
+                    <button class="btn-view" onclick="viewEmployee('EMP005')" title="Lihat Detail">
+                      <i class="ai-eye"></i>
+                    </button>
+                    <button class="btn-edit" onclick="editEmployee('EMP005')" title="Edit">
+                      <i class="ai-edit"></i>
+                    </button>
+                    <button class="btn-delete" onclick="deleteEmployee('EMP005')" title="Hapus">
+                      <i class="ai-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+          <div class="selected-actions">
+            <button class="btn-bulk-action" id="bulkDeleteBtn" onclick="bulkDelete()" style="display: none;">
+              <i class="ai-trash"></i>
+              Hapus Terpilih
+            </button>
+          </div>
+
+          <div class="pagination">
+            <button class="pagination-btn" onclick="changePage('prev')" id="prevBtn">
+              <i class="ai-chevron-left"></i>
+            </button>
+            <span class="pagination-info" id="paginationInfo">1 of 15</span>
+            <button class="pagination-btn" onclick="changePage('next')" id="nextBtn">
+              <i class="ai-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Employee Detail Modal -->
+  <div class="modal" id="employeeModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detail Karyawan</h3>
+        <button class="modal-close" onclick="closeModal()">
+          <i class="ai-cross"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Detail karyawan akan dimuat di sini -->
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/script.js"></script>
+  <script>
+    // Data karyawan functionality
+    let currentPage = 1;
+    let item
+  </script>
+</body>
+
+</html>

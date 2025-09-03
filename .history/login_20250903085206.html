@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="glass-container">
+    <h2>Login</h2>
+    <form id="login-form" action="/login" method="POST" novalidate>
+      <div class="input-group">
+        <input type="text" id="username" name="username" required autocomplete="username" />
+        <label for="username">Username</label>
+        <i class="fas fa-user input-icon"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="password" name="password" required autocomplete="current-password" />
+        <label for="password">Password</label>
+        <i class="fas fa-lock input-icon"></i>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input type="checkbox" name="remember" /> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="register-link">
+      Don't have an account? <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+  </script>
+</body>
+
+</html>

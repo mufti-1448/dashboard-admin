@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Masuk</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-image: u;
+    }
+
+    .wrapper {
+      width: 380px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+      border-radius: 15px;
+      padding: 35px 40px;
+      color: #fff;
+    }
+
+    .wrapper h2 {
+      font-size: 2em;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #00f0ff;
+    }
+
+    .input-box {
+      position: relative;
+      width: 100%;
+      height: 50px;
+      margin: 20px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 2px solid #fff;
+      border-radius: 40px;
+      outline: none;
+      font-size: 1em;
+      color: #fff;
+      padding: 0 20px;
+      transition: .3s;
+    }
+
+    .input-box input:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 10px #00f0ff;
+    }
+
+    .input-box label {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      font-size: 1em;
+      color: #ccc;
+      pointer-events: none;
+      transition: .3s;
+    }
+
+    .input-box input:focus~label,
+    .input-box input:valid~label {
+      top: -8px;
+      font-size: 0.8em;
+      color: #00f0ff;
+      background: #2c5364;
+      padding: 0 5px;
+      border-radius: 5px;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9em;
+      margin: 10px 0 20px;
+    }
+
+    .remember-forgot label input {
+      accent-color: #00f0ff;
+      margin-right: 5px;
+    }
+
+    .remember-forgot a {
+      color: #00f0ff;
+      text-decoration: none;
+    }
+
+    .remember-forgot a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      height: 45px;
+      background: #00f0ff;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 1em;
+      color: #000;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: #00d0e0;
+      box-shadow: 0 0 10px #00f0ff;
+    }
+
+    .register-link {
+      font-size: 0.9em;
+      text-align: center;
+      margin: 20px 0 10px;
+    }
+
+    .register-link p a {
+      color: #00f0ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .register-link p a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <form action="#">
+      <h2>Masuk</h2>
+
+      <div class="input-box">
+        <input type="text" required>
+        <label>Nama Pengguna</label>
+      </div>
+
+      <div class="input-box">
+        <input type="password" required>
+        <label>Kata Sandi</label>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input type="checkbox"> Ingat Saya</label>
+        <a href="#">Lupa Kata Sandi?</a>
+      </div>
+
+      <button type="submit" class="btn">Masuk</button>
+
+      <div class="register-link">
+        <p>Belum punya akun? <a href="#">Daftar</a></p>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>

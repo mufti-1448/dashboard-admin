@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+
+<body>
+  <div class="glass-container">
+    <h2>Login</h2>
+    <form id="login-form">
+      <div class="input-group">
+        <input type="text" required>
+        <label>Username</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input type="checkbox">Remember Me</label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+
+      <div class="register-link">
+        <p>Don't have an account? <a href="#" id="register-btn">Register</a></p>
+      </div>
+    </form>
+  </div>
+
+
+  <script>
+    const registerBtn = document.getElementById('register-btn');
+    const form = document.getElementById('login-form');
+
+    registerBtn.addEventListener('click', function (e) {
+      e.preventDefault(); // mencegah reload halaman
+
+      // Cek jika form register belum ditambahkan
+      if (!document.getElementById('register-form')) {
+        const registerFormDiv = document.createElement('div');
+        registerFormDiv.id = 'register-form';
+        registerFormDiv.innerHTML = `
+        <div class="input-group">
+          <input type="email" required>
+          <label>Email</label>
+        </div>
+        <div class="input-group">
+          <input type="password" required>
+          <label>Confirm Password</label>
+        </div>
+        <button type="submit" class="login-btn">Register</button>
+      `;
+
+        form.appendChild(registerFormDiv);
+
+        // Ganti judul
+        form.querySelector('h2') ? .remove();
+        const newTitle = document.createElement('h2');
+        newTitle.textContent = 'Register';
+        form.prepend(newTitle);
+
+        // Sembunyikan tombol login lama
+        form.querySelector('.login-btn').style.display = 'none';
+
+        // Sembunyikan link register
+        form.querySelector('.register-link').style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+
+</html>

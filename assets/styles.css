@@ -1,0 +1,399 @@
+/* === GLOBAL CSS === */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url(/assets/download.jpeg);
+  min-height: 100vh;
+  /* PENTING: Pastikan tidak ada override background di CSS inline */
+}
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Sidebar Styles - PERBAIKAN */
+.sidebar {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+  border-radius: 16px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  overflow: hidden; /* Tambahan untuk mencegah overflow */
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+/* Ketika sidebar collapsed, pastikan icon tetap di tengah */
+.sidebar.collapsed ul li a {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar.collapsed .logo h3,
+.sidebar.collapsed button p {
+  opacity: 0;
+  pointer-events: none;
+  width: 0; /* Perbaikan: pastikan lebar menjadi 0 */
+  overflow: hidden; /* Perbaikan: sembunyikan overflow */
+}
+
+.sidebar.collapsed ul li a p {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  /* Pastikan teks tidak memengaruhi layout */
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+}
+
+.sidebar header {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding-left: 5px;
+  gap: 12px;
+  overflow: hidden; /* Tambahan */
+  /* Tambahan untuk alignment vertikal ikon header dan menu */
+  justify-content: flex-start;
+}
+
+.sidebar header button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  flex-shrink: 0; /* Pastikan tidak menyusut */
+}
+
+.sidebar header button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.logo h3 {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+  white-space: nowrap; /* Hindari wrap teks */
+  overflow: hidden; /* Tambahan */
+}
+
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  gap: 4px;
+  overflow: hidden; /* Tambahan */
+}
+
+.sidebar ul li {
+  width: 100%;
+  overflow: hidden; /* Tambahan */
+}
+
+/* PERBAIKAN PENTING: Alignment item menu */
+.sidebar ul li a {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 0 16px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: 16px; /* Konsisten gap antara icon dan teks */
+}
+
+.sidebar ul li a p {
+  flex: 1 1 auto;
+  text-align: left;
+  transition: all 0.3s ease;
+  overflow: hidden; /* Tambahan */
+  text-overflow: ellipsis; /* Tambahan untuk teks panjang */
+  white-space: nowrap; /* Hindari wrap teks */
+}
+
+.sidebar ul li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.sidebar ul li a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* PERBAIKAN PENTING: Alignment icon */
+.sidebar ul li a i {
+  font-size: 20px;
+  width: 24px;
+  min-width: 24px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0; /* Hilangkan margin default */
+  padding: 0; /* Hilangkan padding default */
+}
+
+/* Tambahan: pastikan ikon dan teks rata tengah vertikal */
+.sidebar ul li a {
+  align-items: center;
+}
+
+/* Tambahan: jarak antar item menu agar konsisten */
+.sidebar ul li {
+  margin-bottom: 4px;
+}
+
+/* Tambahan: pada mode collapsed, pastikan ikon benar-benar di tengah */
+.sidebar.collapsed ul li a i {
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Tambahan: pastikan teks tidak muncul saat collapsed */
+.sidebar.collapsed ul li a p {
+  display: none;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 308px;
+  padding: 24px;
+  transition: margin-left 0.3s ease;
+  min-height: 100vh;
+}
+
+.main-content.expanded {
+  margin-left: 128px;
+}
+
+/* Top Navigation */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-left h1 {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-box i {
+  color: rgba(255, 255, 255, 0.7);
+  margin-right: 8px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.9);
+  width: 200px;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.notifications {
+  position: relative;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.user-profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Table (Umum) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-table th {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.data-table td {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.status-active {
+  background: #2ed573;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.btn-primary {
+  background: #3742fa;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #2f3542;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin: 0 2px;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background: #3742fa;
+  color: white;
+}
+
+.btn-delete {
+  background: #ff4757;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #2f3542;
+}
+
+.btn-delete:hover {
+  background: #ff3838;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -260px;
+  }
+
+  .sidebar.show {
+    left: 24px;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+.action-buttons-cell {
+  display: flex;
+  gap: 6px; /* jarak antar tombol */
+  justify-content: center; /* tombol rata tengah */
+  align-items: center;
+}

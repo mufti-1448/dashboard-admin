@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Karyawan - Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* Sidebar container */
+    .sidebar {
+      width: 240px;
+      transition: width 0.3s ease;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 70px;
+    }
+
+    /* Link styles */
+    .sidebar ul li a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin: 4px 0;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+      /* Hanya hover effect, bukan layout */
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .sidebar ul li a i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Hilangkan teks saat collapsed */
+    .sidebar ul li a p {
+      white-space: nowrap;
+      /* cegah teks melipat */
+    }
+
+    .sidebar.collapsed ul li a p {
+      display: none;
+      /* langsung hilang, tidak transisi */
+    }
+
+    /* Rapikan icon saat collapsed */
+    .sidebar.collapsed ul li a {
+      justify-content: center;
+      gap: 0;
+      /* hapus jarak antar elemen */
+      padding: 12px;
+    }
+
+    /* === Header Sidebar === */
+    .sidebar header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      /* sama dengan menu */
+    }
+
+    #toggleBtn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+    }
+
+    .sidebar header i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .sidebar .logo h3 {
+      margin: 0;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+
+    /* === Saat collapsed === */
+    .sidebar.collapsed .logo h3 {
+      display: none;
+    }
+
+    /* Rapikan header saat collapsed */
+    .sidebar.collapsed header {
+      justify-content: center;
+      /* sejajar dengan icon menu */
+      gap: 0;
+      /* hapus jarak antar elemen */
+      padding: 12px;
+      /* samakan dengan menu item */
+    }
+
+    .form-section {
+      padding: 24px;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 24px;
+      color: #fff;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Judul Form */
+    .form-card h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Form Group */
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      outline: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Tombol */
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* Base Style Tombol (sama kayak dashboard) */
+    .btn-submit,
+    .btn-reset {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tombol Simpan (Hijau Transparan) */
+    .btn-submit {
+      background: rgba(76, 175, 80, 0.15);
+      color: #4caf50;
+      border: 1px solid rgba(76, 175, 80, 0.3);
+    }
+
+    .btn-submit:hover {
+      background: rgba(76, 175, 80, 0.25);
+    }
+
+    /* Tombol Reset (Merah Transparan) */
+    .btn-reset {
+      background: rgba(244, 67, 54, 0.15);
+      color: #f44336;
+      border: 1px solid rgba(244, 67, 54, 0.3);
+    }
+
+    .btn-reset:hover {
+      background: rgba(244, 67, 54, 0.25);
+    }
+
+
+    /* Pesan form */
+    .form-message {
+      margin-top: 16px;
+      font-size: 14px;
+      display: none;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .form-message.success {
+      background: rgba(76, 175, 80, 0.15);
+      color: #4caf50;
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(244, 67, 54, 0.15);
+      color: #f44336;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <a href="dashboard.html" onclick="setActive(this)">
+          <i class="ai-grid"></i>
+          <p>Dashboard</p>
+        </a>
+      </li>
+      <li>
+        <a href="data_karyawan.html" onclick="setActive(this)">
+          <i class="ai-people-group"></i>
+          <p>Data Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="tambah_data.html" class="active" onclick="setActive(this)">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </a>
+      </li>
+      <li>
+        <a href="profil.html" onclick="setActive(this)">
+          <i class="ai-person"></i>
+          <p>Profil</p>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Tambah Karyawan</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari...">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="assets/logo.jpg" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Tambah Data Form -->
+    <section class="form-section">
+      <div class="form-card">
+        <h2>Form Tambah Karyawan</h2>
+        <form id="tambahKaryawanForm">
+          <div class="form-group">
+            <label for="nama">Nama Karyawan</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama karyawan" required>
+          </div>
+          <div class="form-group">
+            <label for="alamat">Alamat</label>
+            <textarea id="alamat" name="alamat" placeholder="Masukkan alamat karyawan" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="telpon">No. Telpon</label>
+            <input type="tel" id="telpon" name="telpon" placeholder="Masukkan nomor telpon" required>
+          </div>
+          <div class="form-group">
+            <label for="jabatan">Jabatan</label>
+            <input type="text" id="jabatan" name="jabatan" placeholder="Masukkan jabatan karyawan" required>
+          </div>
+          <div class="form-group">
+            <label for="divisi">Divisi</label>
+            <input type="text" id="divisi" name="divisi" placeholder="Masukkan divisi karyawan" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">
+              <i class="ai-check"></i> Simpan
+            </button>
+            <button type="reset" class="btn-reset">
+              <i class="ai-rotate-ccw"></i> Reset
+            </button>
+          </div>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/script.js"></script>
+  <script>
+    document.getElementById("tambahKaryawanForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value.trim();
+      const alamat = document.getElementById("alamat").value.trim();
+      const telpon = document.getElementById("telpon").value.trim();
+      const jabatan = document.getElementById("jabatan").value.trim();
+      const divisi = document.getElementById("divisi").value.trim();
+      const formMessage = document.getElementById("formMessage");
+
+      if (nama && alamat && telpon && jabatan && divisi) {
+        formMessage.textContent = "✅ Data karyawan berhasil disimpan!";
+        formMessage.className = "form-message success";
+        this.reset();
+      } else {
+        formMessage.textContent = "❌ Harap lengkapi semua field!";
+        formMessage.className = "form-message error";
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - Admin Dashboard</title>
+  <script src="https://unpkg.com/akar-icons-fonts"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <header>
+      <button type="button" id="toggleBtn">
+        <i class="ai-three-line-horizontal"></i>
+      </button>
+      <div class="logo">
+        <h3>Admin Panel</h3>
+      </div>
+    </header>
+    <ul>
+      <li>
+        <button type="button" onclick="setActive(this); navigateTo('index.html')">
+          <i class="ai-dashboard"></i>
+          <p>Dashboard</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this); navigateTo('data_karyawan.html')">
+          <i class="ai-people"></i>
+          <p>Data Karyawan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this); navigateTo('tambah_karyawan.html')">
+          <i class="ai-person-add"></i>
+          <p>Tambah Karyawan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-calendar"></i>
+          <p>Absensi</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-credit-card"></i>
+          <p>Penggajian</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-bar-chart"></i>
+          <p>Laporan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="active" onclick="setActive(this)">
+          <i class="ai-user-circle"></i>
+          <p>Profil</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-gear"></i>
+          <p>Pengaturan</p>
+        </button>
+      </li>
+      <li>
+        <button type="button" onclick="setActive(this)">
+          <i class="ai-sign-out"></i>
+          <p>Logout</p>
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1>Profil Admin</h1>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="ai-search"></i>
+          <input type="text" placeholder="Cari...">
+        </div>
+        <div class="notifications">
+          <i class="ai-bell"></i>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="Profile">
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="profile-content">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-cover">
+          <div class="cover-overlay">
+            <button class="btn-change-cover" onclick="changeCover()">
+              <i class="ai-camera"></i>
+              Ubah Cover
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-avatar-section">
+            <div class="profile-avatar">
+              <img src="https://via.placeholder.com/120" alt="Profile Avatar" id="profileAvatar">
+              <button class="btn-change-avatar" onclick="changeAvatar()">
+                <i class="ai-camera"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-basic-info">
+            <h2>Administrator</h2>
+            <p class="profile-role">Super Admin</p>
+            <p class="profile-email">admin@company.com</p>
+
+            <div class="profile-stats">
+              <div class="stat-item">
+                <span class="stat-number">150</span>
+                <span class="stat-label">Karyawan</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">25</span>
+                <span class="stat-label">Departemen</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Tahun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="btn-primary" onclick="editProfile()">
+              <i class="ai-edit"></i>
+              Edit Profil
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Content Grid -->
+      <div class="profile-grid">
+        <!-- Personal Information -->
+        <div class="profile-section">
+          <div class="section-header">
+            <h3>Informasi Personal</h3>
+            <button class="btn-edit-section" onclick="editPersonalInfo()">
+              <i class="ai-edit"></i>
+            </button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Nama Lengkap</label>
+              <span>Administrator System</span>
+            </div>
+            <div class="info-item">
+              <label>Email</label>
+              <span>admin@company.com</span>
+            </div>
+            <div class="info-item">
+              <label>No. Telepon</label>
+              <span>+62 812-3456-7890</span>
+            </div>
+            <div class="info-item">
+              <label>Tanggal Lahir</label>
+              <span>15 Januari 1990</span>
+            </div>
+            <div class="info-item">
+              <label>Jenis Kelamin</label>
+              <span>Laki-laki</span>
+            </div>
+            <div class="info-item">
+              <label>Alamat</label>
+              <span>Jl. Sudirman No. 123, Jakarta Selatan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Information -->
+        <div class="profile-section">
+          <div class="section-header">
+            <h3>Informasi Profesional</h3>
+            <button class="btn-edit-section" onclick="editProfessionalInfo()">
+              <i class="ai-edit"></i>
+            </button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <label>ID Karyawan</label>
+              <span>ADM001</span>
+            </div>
+            <div class="info-item">
+              <label>Posisi</label>
+              <span>Super Administrator</span>
+            </div>
+            <div class="info-item">
+              <label>Departemen</label>
+              <span>IT Management</span>
+            </div>
+            <div class="info-item">
+              <label>Tanggal Bergabung</label>
+              <span>01 Januari 2020</span>
+            </div>
+            <div class="info-item">
+              <label>Status</label>
+              <span class="status-active">Aktif</span>
+            </div>
+            <div class="info-item">
+              <label>Atasan Langsung</label>
+              <span>CEO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="profile-section full-width">
+          <div class="section-header">
+            <h3>Aktivitas Terakhir</h3>
+            <button class="btn-view-all" onclick="viewAllActivity()">
+              Lihat Semua
+            </button>
+          </div>
+
+          <div class="activity-timeline">
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="ai-user-add"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Menambahkan karyawan baru</div>
+                <div class="activity-description">John Doe telah ditambahkan ke departemen IT</div>
+                <div class="activity-time">2 jam yang lalu</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="ai-edit"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Memperbarui data karyawan</div>
+                <div class="activity-description">Profil Jane Smith telah diperbarui</div>
+                <div class="activity-time">5 jam yang lalu</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="ai-download"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Export laporan</div>
+                <div class="activity-description">Laporan absensi bulan ini telah diekspor</div>
+                <div class="activity-time">1 hari yang lalu</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="ai-gear"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Mengubah pengaturan sistem</div>
+                <div class="activity-description">Konfigurasi backup telah diperbarui</div>
+                <div class="activity-time">2 hari yang lalu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="profile-section">
+          <div class="section-header">
+            <h3>Keamanan</h3>
+            <button class="btn-edit-section" onclick="editSecurity()">
+              <i class="ai-shield-check"></i>
+            </button>
+          </div>
+
+          <div class="security-grid">
+            <div class="security-item">
+              <div class="security-info">
+                <label>Password</label>
+                <span>Terakhir diubah 30 hari yang lalu</span>
+              </div>
+              <button class="btn-change-password" onclick="changePassword()">
+                Ubah Password
+              </button>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <label>Two-Factor Authentication</label>
+                <span class="status-active">Aktif</span>
+              </div>
+              <button class="btn-toggle-2fa" onclick="toggle2FA()">
+                Kelola
+              </button>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <label>Login Terakhir</label>
+                <span>Hari ini, 08:30 WIB</span>
+              </div>
+              <button class="btn-view-sessions" onclick="viewSessions()">
+                Lihat Sesi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="profile-section">
+          <div class="section-header">
+            <h3>Preferensi</h3>
+          </div>
+
+          <div class="preferences-grid">
+            <div class="preference-item">
+              <label>Notifikasi Email</label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="preference-item">
+              <label>Notifikasi Push</label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="preference-item">
+              <label>Mode Gelap</label>
+              <label class="toggle-switch">
+                <input type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="preference-item">
+              <label>Bahasa</label>
+              <select class="preference-select">
+                <option value="id">Bahasa Indonesia</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Profil</h3>
+        <button class="modal-close" onclick="closeModal('editProfileModal')">
+          <i class="ai-cross"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="edit-form" id="editProfileForm">
+          <div class="form-group">
+            <label for="fullName">Nama Lengkap</label>
+            <input type="text" id="fullName" value="Administrator System">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" value="admin@company.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">No. Telepon</label>
+            <input type="tel" id="phone" value="+62 812-3456-7890">
+          </div>
+
+          <div class="form-group">
+            <label for="birthDate">Tanggal Lahir</label>
+            <input type="date" id="birthDate" value="1990-01-15">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Alamat</label>
+            <textarea id="address" rows="3">Jl. Sudirman No. 123, Jakarta Selatan</textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal('editProfileModal')">
+              Batal
+            </button>
+            <button type="submit" class="btn-save">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal" id="changePasswordModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Ubah Password</h3>
+        <button class="modal-close" onclick="closeModal('changePasswordModal')">
+          <i class="ai-cross"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="edit-form" id="changePasswordForm">
+          <div class="form-group">
+            <label for="currentPassword">Password Saat Ini</label>
+            <input type="password" id="currentPassword" required>
+          </div>
+
+          <div class="form-group">
+            <label for="newPassword">Password Baru</label>
+            <input type="password" id="newPassword" required>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Konfirmasi Password Baru</label>
+            <input type="password" id="confirmPassword" required>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal('changePasswordModal')">
+              Batal
+            </button>
+            <button type="submit" class="btn-save">
+              Ubah Password
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="profil.js"></script>
+</body>
+
+</html>
